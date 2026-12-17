@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>2026 · 3학년 1반 학급문집</title>
+<style>
+:root{--ink:#382c40;--muted:#786b7e;--accent:#875d88;--paper:#fff;--line:#e9e0e9;--bg:#f4eff5;--header:#fdfafe}
+[hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+body{overscroll-behavior:none}button,input,select{font:inherit}button,select,input{border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);min-height:40px}
+button{cursor:pointer;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:650;white-space:nowrap;touch-action:manipulation}button:hover:not(:disabled){background:#f1e8f2}button:disabled,select:disabled,input:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#app{height:100%;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px clamp(12px,3vw,36px);border-bottom:1px solid var(--line);background:var(--header)}
+.brand{min-width:0}.brand small{display:block;color:var(--accent);font-weight:700;letter-spacing:.06em;font-size:12px}.brand h1{margin:4px 0 0;font-size:clamp(18px,3vw,25px);letter-spacing:-.04em}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.toolbar{flex:none;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--header);border-bottom:1px solid var(--line);z-index:2}
+.group{display:flex;align-items:center;gap:6px}.separator{width:1px;height:27px;background:var(--line)}.square{width:42px;padding:0}.page-input{width:56px;text-align:center;padding:0 5px;appearance:textfield}.page-input::-webkit-inner-spin-button{appearance:none}.count{color:var(--muted);white-space:nowrap;font-size:13px;min-width:40px}.zoom{min-width:100px;padding:0 7px;max-width:132px}.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:hover:not(:disabled){background:#70496e}
+#stage{flex:1;min-height:0;overflow:auto;position:relative;overscroll-behavior:contain;scrollbar-color:#c4b3c5 transparent}
+#page-area{min-width:100%;min-height:100%;width:max-content;height:max-content;display:flex;align-items:center;justify-content:center;padding:20px;position:relative}
+#page{background:var(--paper);box-shadow:0 12px 38px #35253d26;display:block;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;max-width:none;flex:none}
+#status{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:28px;background:var(--bg);color:var(--muted);gap:9px;z-index:1}
+#status[hidden],canvas[hidden],#retry[hidden]{display:none!important}.spinner{width:30px;height:30px;margin:auto;border:3px solid #dfd2e1;border-top-color:var(--accent);border-radius:50%;animation:spin .75s linear infinite}.error .spinner{display:none}@keyframes spin{to{transform:rotate(360deg)}}#status-title{font-weight:700;color:var(--ink)}#status-detail{font-size:13px;white-space:pre-line;max-width:320px;line-height:1.55}
+footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--header);border-top:1px solid var(--line);padding:8px clamp(12px,3vw,36px) max(8px,env(safe-area-inset-bottom));font-size:12px;color:var(--muted);line-height:1.4}
+#note{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);max-width:90vw;width:max-content;padding:12px 18px;border-radius:12px;background:#382c40;color:#fff;box-shadow:0 6px 24px #0002;z-index:5;font-size:13px;pointer-events:none}#note[hidden]{display:none}
+#app.expanded header{display:none}#app.expanded footer{display:none}
+@media(max-width:600px){header{padding:10px 12px}.brand h1{font-size:19px}.brand small{font-size:10px}.full-label{display:none}.toolbar{gap:7px;padding:7px 6px}.group{gap:4px}.square{width:36px}.page-input{width:47px}.zoom{min-width:87px;max-width:104px;font-size:12px}.separator{display:none}button,select,input{min-height:37px}#page-area{padding:10px}footer{font-size:10px;padding:6px 10px max(6px,env(safe-area-inset-bottom))}.hint{display:none}}
+@media print{body{background:white!important}#app,#note{display:none!important}body:after{content:"열람 전용 문서입니다.";display:block;color:#000;padding:30px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+<div class="brand"><small>안성여자고등학교 · 2026 CLASS 3-1</small><h1>우리들의 기록</h1></div>
+<button id="full" type="button" title="전체 화면" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span class="full-label">전체 화면</span></button>
+</header>
+<nav class="toolbar" aria-label="문집 열람 도구">
+<div class="group">
+<button id="prev" class="square" title="이전 페이지" aria-label="이전 페이지" disabled><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+<input id="page-number" class="page-input" type="number" inputmode="numeric" min="1" value="1" aria-label="이동할 페이지 번호" disabled>
+<span id="total" class="count">/ –</span>
+<button id="next" class="square primary" title="다음 페이지" aria-label="다음 페이지" disabled><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+<span class="separator" aria-hidden="true"></span>
+<div class="group">
+<button id="minus" class="square" title="축소" aria-label="축소" disabled><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<select id="zoom" class="zoom" aria-label="확대 비율" disabled>
+<option value="page">쪽 맞춤</option><option value="width">너비 맞춤</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option>
+</select>
+<button id="plus" class="square" title="확대" aria-label="확대" disabled><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="exit" type="button" hidden title="전체 화면 종료" aria-label="전체 화면 종료"><svg viewBox="0 0 24 24"><path d="M3 8h5V3m13 5h-5V3M8 21v-5H3m13 5v-5h5"/></svg>닫기</button>
+</div>
+</nav>
+<main id="stage" aria-label="학급문집 페이지" tabindex="0">
+<div id="page-area"><canvas id="page" aria-label="문집 페이지" hidden></canvas></div>
+<div id="status" role="status" aria-live="polite"><div class="spinner"></div><div id="status-title">문집을 불러오는 중…</div><div id="status-detail">파일 용량에 따라 시간이 걸릴 수 있습니다.</div><button id="retry" type="button" hidden>다시 시도</button></div>
+</main>
+<footer><span>열아홉, 함께한 우리 · 열람 전용</span><span class="hint">← → 키로 페이지 이동</span><span id="page-indicator" aria-live="polite"></span></footer>
+</div>
+<div id="note" role="status" hidden></div>
+<script type="module">
+// PDF 파일명이 변경되면 아래 한 줄만 수정하세요.
+const PDF_FILE = '학급문집링크.pdf';
+const CDN = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/';
+const $ = id => document.getElementById(id);
+const app=$('app'), stage=$('stage'), canvas=$('page'), area=$('page-area');
+const number=$('page-number'), zoom=$('zoom'), prev=$('prev'), next=$('next'), minus=$('minus'), plus=$('plus');
+let pdf=null, page=1, currentScale=1, rendering=false, pending=false, task=null, generation=0, resetScroll=true;
+let expanded=false, toastTimer;
+function toast(message){$('note').textContent=message;$('note').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('note').hidden=true,2400)}
+function status(title,detail='',error=false){$('status').hidden=false;$('status').classList.toggle('error',error);$('status-title').textContent=title;$('status-detail').textContent=detail;$('retry').hidden=!error}
+function sync(){number.value=page;$('total').textContent='/ '+(pdf?.numPages??'–');number.max=pdf?.numPages??1;number.disabled=!pdf;zoom.disabled=!pdf;prev.disabled=!pdf||page<=1;next.disabled=!pdf||page>=pdf.numPages;minus.disabled=!pdf||currentScale<=.25;plus.disabled=!pdf||currentScale>=4;$('page-indicator').textContent=pdf?page+' / '+pdf.numPages:''}
+function desiredScale(base){const gap=window.matchMedia('(max-width:600px)').matches?20:40;const w=Math.max(80,stage.clientWidth-gap)/base.width;const h=Math.max(80,stage.clientHeight-gap)/base.height;if(zoom.value==='page')return Math.min(w,h);if(zoom.value==='width')return w;return Number(zoom.value)||1}
+function queue(reset=false){if(!pdf)return;if(reset)resetScroll=true;pending=true;generation++;if(task){try{task.cancel()}catch{}}if(!rendering)void renderLoop()}
+async function renderLoop(){
+ rendering=true;
+ while(pending){
+  pending=false;const id=generation;const target=page;
+  try{
+   const p=await pdf.getPage(target);if(id!==generation)continue;
+   const base=p.getViewport({scale:1});const scale=desiredScale(base);currentScale=scale;sync();
+   const viewport=p.getViewport({scale});const ratio=Math.min(window.devicePixelRatio||1,2.5,Math.sqrt(16000000/(viewport.width*viewport.height)),8192/viewport.width,8192/viewport.height);
+   const buffer=document.createElement('canvas');buffer.width=Math.max(1,Math.floor(viewport.width*ratio));buffer.height=Math.max(1,Math.floor(viewport.height*ratio));
+   const context=buffer.getContext('2d',{alpha:false});
+   task=p.render({canvasContext:context,viewport,transform:[ratio,0,0,ratio,0,0]});await task.promise;task=null;
+   if(id!==generation)continue;
+   canvas.width=buffer.width;canvas.height=buffer.height;canvas.style.width=viewport.width+'px';canvas.style.height=viewport.height+'px';canvas.getContext('2d',{alpha:false}).drawImage(buffer,0,0);buffer.width=0;buffer.height=0;
+   canvas.setAttribute('aria-label','문집 '+target+'페이지');canvas.hidden=false;$('status').hidden=true;
+   if(resetScroll){stage.scrollTo(0,0);resetScroll=false}
+  }catch(error){task=null;if(error?.name==='RenderingCancelledException'||id!==generation)continue;console.error(error);status('페이지를 표시하지 못했어요.','잠시 후 다시 시도해 주세요.',true)}
+ }
+ rendering=false;
+}
+function go(target){if(!pdf)return;const n=Math.max(1,Math.min(pdf.numPages,Math.trunc(Number(target))));if(!Number.isFinite(n)){sync();return}if(n===page){sync();return}page=n;sync();queue(true)}
+function setScale(value){const v=Math.max(.25,Math.min(4,value));const key=String(Number(v.toFixed(3)));let opt=Array.from(zoom.options).find(o=>o.value===key);if(!opt){for(const old of zoom.querySelectorAll('[data-custom]'))old.remove();opt=new Option(Math.round(v*100)+'%',key);opt.dataset.custom='true';zoom.add(opt)}zoom.value=key;queue()}
+prev.onclick=()=>go(page-1);next.onclick=()=>go(page+1);
+number.addEventListener('change',()=>go(number.value||page));number.addEventListener('keydown',e=>{if(e.key==='Enter'){go(number.value||page);number.blur()}});
+zoom.onchange=()=>queue(true);minus.onclick=()=>setScale(currentScale/1.2);plus.onclick=()=>setScale(currentScale*1.2);
+function setExpanded(value){expanded=value;app.classList.toggle('expanded',value);$('exit').hidden=!value;queue(true)}
+$('full').onclick=async()=>{setExpanded(true);try{if(app.requestFullscreen&&!document.fullscreenElement)await app.requestFullscreen()}catch{}};
+$('exit').onclick=async()=>{if(document.fullscreenElement){try{await document.exitFullscreen()}catch{}}setExpanded(false)};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)setExpanded(false)});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&['s','p'].includes(e.key.toLowerCase())){e.preventDefault();e.stopPropagation();toast('열람 전용 문서입니다.');return}
+ if(e.key==='Escape'&&expanded&&!document.fullscreenElement){setExpanded(false);return}
+ if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName))return;
+ if(e.key==='ArrowLeft'){e.preventDefault();go(page-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(page+1)}
+},true);
+canvas.addEventListener('dragstart',e=>e.preventDefault());
+let touch=null;stage.addEventListener('touchstart',e=>{if(e.touches.length===1)touch={x:e.touches[0].clientX,y:e.touches[0].clientY};else touch=null},{passive:true});
+stage.addEventListener('touchend',e=>{if(!touch||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(stage.scrollWidth>stage.clientWidth+5||Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.6)return;go(page+(dx<0?1:-1))},{passive:true});
+stage.addEventListener('touchcancel',()=>touch=null,{passive:true});
+let resizeTimer;new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(pdf&&['page','width'].includes(zoom.value))queue()},130)}).observe(stage);
+$('retry').onclick=()=>{if(pdf){status('페이지를 다시 불러오는 중…');queue(true)}else location.reload()};
+async function init(){
+ try{
+  const lib=await import(CDN+'build/pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc=CDN+'build/pdf.worker.min.mjs';
+  const load=lib.getDocument({url:new URL(encodeURIComponent(PDF_FILE),location.href).href,cMapUrl:CDN+'cmaps/',cMapPacked:true,standardFontDataUrl:CDN+'standard_fonts/',isEvalSupported:false});
+  load.onProgress=({loaded,total})=>{if(total>0)$('status-detail').textContent='불러오는 중 '+Math.min(100,Math.round(loaded/total*100))+'%';};
+  pdf=await load.promise;sync();queue(true);
+ }catch(error){console.error(error);status('문집을 불러오지 못했어요.','인터넷 연결과 PDF 파일명을 확인해 주세요.\n파일명: '+PDF_FILE+'\nGitHub Pages 배포가 완료되었는지도 확인해 주세요.',true)}
+}
+init();
+</script>
+</body>
+</html>
